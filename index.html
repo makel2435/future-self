@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Future Self</title>
+<title>10.0 Self</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Future Self">
+<meta name="apple-mobile-web-app-title" content="10.0 Self">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040405">
@@ -222,7 +222,7 @@ nav .pill{position:absolute;left:calc(var(--u)*8);bottom:0;width:calc((100% - ca
   <div class="disc"><i></i><i></i><i></i></div></div>
  <div id="pic"></div><div id="him" class="him ha" role="img"></div><div class="fade"></div>
  <svg class="bang" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="rgba(20,4,6,.55)" stroke="currentColor" stroke-width="3.400"/><path d="M27 14v15" stroke="currentColor" stroke-width="5.600" stroke-linecap="round"/><circle cx="27" cy="38.600" r="3.300" fill="currentColor"/></svg>
- <div id="hd"><span class="wm">FUTURE <b>SELF.</b></span><span id="when"></span></div><span id="lvl">Level 1</span>
+ <div id="hd"><span class="wm"><b>10.0</b> SELF</span><span id="when"></span></div><span id="lvl">Level 1</span>
  <div class="says"><h1 id="headline"></h1><p id="sub"></p><div id="six" role="img"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="xp"><span id="xpNow"></span><span id="xpNext"></span><div class="bar"><i id="xpBar"></i></div></div></div>
 </section>
 <div id="side">
@@ -260,12 +260,12 @@ window.PHONE=(()=>{
 
  /* a backup is one small file. Restoring keeps whichever tap is newer, so it never wipes a log. */
  const stamp=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
- async function backup(){const text=JSON.stringify({app:'future-self',saved:new Date().toISOString(),data},null,1),name=`Future Self backup ${stamp()}.json`,file=new File([text],name,{type:'application/json'});
+ async function backup(){const text=JSON.stringify({app:'future-self',saved:new Date().toISOString(),data},null,1),name=`10.0 Self backup ${stamp()}.json`,file=new File([text],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){return e&&e.name==='AbortError'?'':'That backup did not go through. Try again.'}}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
   return 'Your backup is ready.'}
- function restore(text){let b;try{b=JSON.parse(text)}catch(e){return"That file isn't a Future Self backup."}
-  if(!b||b.app!=='future-self'||!b.data||typeof b.data.days!=='object')return"That file isn't a Future Self backup.";
+ function restore(text){let b;try{b=JSON.parse(text)}catch(e){return"That file isn't a 10.0 Self backup."}
+  if(!b||b.app!=='future-self'||!b.data||typeof b.data.days!=='object')return"That file isn't a 10.0 Self backup.";
   const n=copy(data);let k=0;
   for(const d in b.data.days){const x=b.data.days[d];if(!DAY.test(d)||!x||!x.h||!x.t)continue;const y=n.days[d]=n.days[d]||{date:d,h:{},t:{},off:{}};y.h=y.h||{};y.t=y.t||{};
    for(const h in x.h)if(typeof x.t[h]==='number'&&!(y.t[h]>=x.t[h])){y.h[h]=x.h[h];y.t[h]=x.t[h];k++}
@@ -279,7 +279,7 @@ window.PHONE=(()=>{
  const guide=iphone&&!installed;
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
  return{backup,restore,guide}})();
-if(window.PHONE.guide)document.addEventListener('DOMContentLoaded',()=>{const e=document.createElement('div');e.id='install';e.innerHTML=`<img src="icon-512.png" alt="" width="120" height="120"><h1>Install Future Self.</h1><p>Your log lives in the app on your home screen.</p><ol><li>Tap <b>Share</b> in Safari. It can be behind the three dots.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Future Self</b> from your home screen.</li></ol>`;document.body.append(e)});
+if(window.PHONE.guide)document.addEventListener('DOMContentLoaded',()=>{const e=document.createElement('div');e.id='install';e.innerHTML=`<img src="icon-512.png" alt="" width="120" height="120"><h1>Install 10.0 Self.</h1><p>Your log lives in the app on your home screen.</p><ol><li>Tap <b>Share</b> in Safari. It can be behind the three dots.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>10.0 Self</b> from your home screen.</li></ol>`;document.body.append(e)});
 
 </script>
 <script>
