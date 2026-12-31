@@ -1,0 +1,1 @@
+This small file is only asked for so the app can read the time from the server.
