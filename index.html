@@ -21,7 +21,7 @@
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{min-height:100vh;background:var(--bg);color:var(--ink);font:500 calc(var(--u)*15)/1.3 "Inter FS",Inter,system-ui,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.isgold{--acc:var(--gold)}
-button,input,select{font:inherit;color:inherit}button{border:0;background:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}button:disabled{cursor:default;opacity:.45}
 svg{display:block}.ic{flex:none;width:calc(var(--u)*31);height:calc(var(--u)*31)}
 .dv{flex:none;width:1px;height:calc(var(--u)*30);background:rgba(255,255,255,.13)}
@@ -108,9 +108,11 @@ main{width:calc(var(--u)*390);margin:0 auto;padding:0 calc(var(--u)*12.500) calc
 .row.rest .open{opacity:.5}
 .txt{height:calc(var(--u)*38);padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*19);background:#1b1b1c;font-size:calc(var(--u)*13.500);font-weight:600;text-align:center;transition:transform .4s var(--spring)}
 .txt.big{display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--u)*43);margin-top:calc(var(--u)*13);border:1px solid #262628;border-radius:calc(var(--u)*22);background:#171718;font-size:calc(var(--u)*14.500);font-weight:700}.txt.big .ic{width:calc(var(--u)*25);height:calc(var(--u)*25)}.txt.big .dv{height:calc(var(--u)*22);margin:0 calc(var(--u)*13);background:rgba(255,255,255,.4)}
-.txt.q{background:none;color:var(--dim);font-weight:500}.foot{margin-top:calc(var(--u)*4);text-align:center}
+.txt.q{background:none;color:#dcdcde;font-weight:600}
+/* words you can tap are underlined */
+.txt.q,.textb,.busy header button,#party .wide,#reveal .wide{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(var(--u)*4)}.foot{margin-top:calc(var(--u)*4);text-align:center}
 .fixit{display:block;width:100%;margin-top:calc(var(--u)*10);padding:calc(var(--u)*14) calc(var(--u)*19);border-radius:calc(var(--u)*18);background:var(--card);border:1px solid var(--line);font-size:calc(var(--u)*13.500);color:#c9c9cb}.fixit u{color:#fff;font-weight:600;text-underline-offset:3px}
-.busy{margin-top:calc(var(--u)*10);padding:calc(var(--u)*3) calc(var(--u)*19) calc(var(--u)*12);border:1px solid var(--line);border-radius:calc(var(--u)*18);background:var(--card)}.busy header{display:flex;align-items:center;gap:calc(var(--u)*12)}.busy .ic{width:calc(var(--u)*23);height:calc(var(--u)*23);color:#c9c9cb}.busy h2{flex:1;font-size:calc(var(--u)*14.500);font-weight:700}.busy small{font-size:calc(var(--u)*13);font-weight:400;color:var(--dim)}.busy header button{min-height:calc(var(--u)*44);color:var(--dim);font-size:calc(var(--u)*13)}
+.busy{margin-top:calc(var(--u)*10);padding:calc(var(--u)*3) calc(var(--u)*19) calc(var(--u)*12);border:1px solid var(--line);border-radius:calc(var(--u)*18);background:var(--card)}.busy header{display:flex;align-items:center;gap:calc(var(--u)*12)}.busy .ic{width:calc(var(--u)*23);height:calc(var(--u)*23);color:#c9c9cb}.busy h2{flex:1;font-size:calc(var(--u)*14.500);font-weight:700}.busy small{font-size:calc(var(--u)*13);font-weight:400;color:var(--dim)}.busy header button{min-height:calc(var(--u)*44);color:#c9c9cb;font-size:calc(var(--u)*13)}
 .busy dl{padding-left:calc(var(--u)*35);font-size:calc(var(--u)*13);line-height:1.45}.busy dl div{display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*6)}.busy dt{color:var(--dim);font-weight:400}.busy dt::after{content:":"}.busy.off{padding-bottom:calc(var(--u)*3)}.busy.off h2{color:var(--dim);font-weight:500}
 .prac{margin:calc(var(--u)*20) calc(var(--u)*14) 0;text-align:center;color:var(--dim);font-size:calc(var(--u)*12.500);font-weight:400}.prac div{display:flex;justify-content:center;gap:calc(var(--u)*9);margin-top:calc(var(--u)*12)}
 .note{margin:0 0 calc(var(--u)*10);padding:calc(var(--u)*14) calc(var(--u)*18);border:1px solid var(--line);border-radius:calc(var(--u)*18);background:var(--card);font-size:calc(var(--u)*13.500)}.note .row{margin-top:calc(var(--u)*10)}.note .row button{height:calc(var(--u)*44);padding:0 calc(var(--u)*18);border-radius:calc(var(--u)*22);background:rgba(255,255,255,.17);font-weight:700}.note.bad{background:#520c12;border-color:var(--red)}
@@ -120,6 +122,9 @@ main{width:calc(var(--u)*390);margin:0 auto;padding:0 calc(var(--u)*12.500) calc
 nav{position:fixed;z-index:10;left:50%;bottom:calc(calc(var(--u)*10) + var(--sab));display:flex;width:calc(var(--u)*371);height:calc(var(--u)*60);padding:0 calc(var(--u)*8);border:1px solid #242426;border-radius:calc(var(--u)*27);background:#101011;box-shadow:0 calc(var(--u)*14) calc(var(--u)*34) rgba(0,0,0,.7);transform:translateX(-50%);overflow:hidden}
 nav button{position:relative;flex:1;padding-top:calc(var(--u)*9.500);color:#a5a5a8;font-size:max(10px,calc(var(--u)*11));font-weight:500;text-align:center}nav .ic{width:calc(var(--u)*24);height:calc(var(--u)*24);margin:0 auto calc(var(--u)*3)}nav [aria-current]{color:#fff;font-weight:700}nav [aria-current] .ic{color:var(--acc)}
 nav .pill{position:absolute;left:calc(var(--u)*8);bottom:0;width:calc((100% - calc(var(--u)*16))/4);height:calc(var(--u)*4);transition:transform .45s cubic-bezier(.3,1.2,.4,1)}nav .pill::before{content:"";display:block;width:calc(var(--u)*74);height:calc(var(--u)*4);margin:0 auto;border-radius:calc(var(--u)*4) calc(var(--u)*4) 0 0;background:var(--acc)}
+
+/* the list fades out behind the menu instead of showing in halves around it */
+@media(max-width:959px){#side::after{content:"";position:fixed;z-index:9;left:0;right:0;bottom:0;height:calc(calc(var(--u)*96) + var(--sab));background:linear-gradient(rgba(4,4,5,0),rgba(4,4,5,.92) 44%,var(--bg) 70%);pointer-events:none}}
 
 /* character */
 .skills{display:grid;gap:calc(var(--u)*10)}.skill{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:calc(var(--u)*19);background:var(--card);overflow:hidden}
@@ -153,15 +158,23 @@ nav .pill{position:absolute;left:calc(var(--u)*8);bottom:0;width:calc((100% - ca
 .t1{background:#fff}.t2{background:#7d7d81}.t3{background:var(--red)}
 .lab{display:flex;gap:calc(var(--u)*16);margin:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*11);color:var(--dim);font-size:calc(var(--u)*12.500);font-weight:400}.lab span::before{content:"";display:inline-block;width:calc(var(--u)*8);height:calc(var(--u)*8);margin-right:calc(var(--u)*7);border-radius:50%;background:var(--k)}
 
-/* weekly hours */
-#week{position:fixed;z-index:25;top:0;right:0;bottom:0;left:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.76);animation:in .2s}
-#week form{width:100%;max-width:560px;max-height:93%;overflow-y:auto;padding:calc(var(--u)*24) calc(var(--u)*14) calc(calc(var(--u)*18) + var(--sab));border-top:1px solid #2a2a2c;border-radius:calc(var(--u)*30) calc(var(--u)*30) 0 0;background:#0b0b0c}
-#week h2{padding:0 calc(var(--u)*6);font-size:calc(var(--u)*33);font-weight:800;letter-spacing:-.03em}#week form>p{margin:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*15);color:var(--dim);font-size:calc(var(--u)*13.500);font-weight:400}
-#week fieldset{display:flex;flex-wrap:wrap;gap:calc(var(--u)*9);margin:0 0 calc(var(--u)*10);padding:calc(var(--u)*14) calc(var(--u)*15) calc(var(--u)*4);border:1px solid var(--line);border-radius:calc(var(--u)*19);background:var(--card)}
-#week label{flex:1 1 calc(var(--u)*84);color:var(--dim);font-size:calc(var(--u)*12.500);font-weight:400}#week label.n{flex:1 1 100%}#week label.d{flex:1 1 calc(var(--u)*116)}
-#week input,#week select{display:block;width:100%;height:calc(var(--u)*44);margin-top:calc(var(--u)*4);padding:0 calc(var(--u)*12);border:1px solid #2d2d30;border-radius:calc(var(--u)*14);background:#1b1b1c;color:#fff;font:600 max(16px,calc(var(--u)*15))/1 "Inter FS",Inter,sans-serif}#week input:focus-visible,#week select:focus-visible{outline:2px solid var(--red)}#week option{color:#111}
-#week .err{color:#ff7078}.textb{min-height:calc(var(--u)*42);padding:0 calc(var(--u)*4);color:var(--dim);font-size:calc(var(--u)*13.500)}.wide{display:block;width:100%;height:calc(var(--u)*46);border:1px solid #262628;border-radius:calc(var(--u)*23);background:#171718;font-size:calc(var(--u)*14.500);font-weight:700;text-align:center}
-#week .act{display:flex;gap:calc(var(--u)*9);margin-top:calc(var(--u)*12)}#week .act button{flex:1;height:calc(var(--u)*52);border-radius:calc(var(--u)*21);background:#262627;font-size:calc(var(--u)*15.500);font-weight:700;text-align:center}#week .act .ok{background:var(--red)}
+/* weekly hours: a sheet from the bottom. Only its middle scrolls, the page behind it stays still. */
+html.still,html.still body{overflow:hidden;overscroll-behavior:none}
+.sheet{position:fixed;z-index:25;top:0;right:0;bottom:0;left:0;overflow:hidden;touch-action:none}
+.sheet .dim{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.76);animation:in .24s ease-out}
+.sheet form{position:absolute;top:calc(calc(var(--u)*12) + var(--sat));right:0;bottom:0;left:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;border-top:1px solid #2a2a2c;border-radius:calc(var(--u)*30) calc(var(--u)*30) 0 0;background:#0b0b0c;overflow:hidden;will-change:transform;animation:up .36s cubic-bezier(.2,.85,.25,1)}
+.sheet header{flex:none;padding:calc(var(--u)*24) calc(var(--u)*20) calc(var(--u)*14)}.sheet h2{font-size:calc(var(--u)*33);font-weight:800;line-height:1.1;letter-spacing:-.03em;outline:0}.sheet header p{margin-top:calc(var(--u)*4);color:var(--dim);font-size:calc(var(--u)*13.500);font-weight:400}
+.wkb{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 calc(var(--u)*14) calc(var(--u)*16)}.typing .wkb{padding-bottom:46vh}
+.sheet fieldset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*10) calc(var(--u)*10);min-width:0;margin:0 0 calc(var(--u)*10);padding:calc(var(--u)*14) calc(var(--u)*15) calc(var(--u)*4);border:1px solid var(--line);border-radius:calc(var(--u)*19);background:var(--card)}
+.sheet label{grid-column:1/-1;min-width:0;color:var(--dim);font-size:calc(var(--u)*12.500);font-weight:400}.sheet label.t{grid-column:auto}
+.sheet input,.sheet select{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:calc(var(--u)*46);margin:calc(var(--u)*4) 0 0;padding:0 calc(var(--u)*12);border:1px solid #2d2d30;border-radius:calc(var(--u)*14);background:#1b1b1c;color:#fff;font:600 max(16px,calc(var(--u)*15))/1.25 "Inter FS",Inter,sans-serif;text-align:left;touch-action:manipulation}
+.sheet input::-webkit-date-and-time-value{margin:0;min-height:1.25em;text-align:left}
+.sheet select{padding-right:calc(var(--u)*36);background:#1b1b1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%2398989b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right calc(var(--u)*13) center/calc(var(--u)*15)}
+.sheet input:focus-visible,.sheet select:focus-visible{outline:2px solid var(--red)}.sheet option{color:#111}
+.textb{justify-self:start;min-height:calc(var(--u)*44);padding:0 calc(var(--u)*4);color:#c9c9cb;font-size:calc(var(--u)*13.500)}.wide{display:block;width:100%;height:calc(var(--u)*46);border:1px solid #262628;border-radius:calc(var(--u)*23);background:#171718;font-size:calc(var(--u)*14.500);font-weight:700;text-align:center}
+.sheet footer{flex:none;padding:calc(var(--u)*12) calc(var(--u)*14) calc(calc(var(--u)*14) + var(--sab));border-top:1px solid #1c1c1e}.sheet .err{margin:0 calc(var(--u)*6) calc(var(--u)*10);color:#ff7078;font-size:calc(var(--u)*13.500)}.sheet .err:empty{display:none}
+.sheet .act{display:flex;gap:calc(var(--u)*9)}.sheet .act button{flex:1;height:calc(var(--u)*52);border-radius:calc(var(--u)*21);background:#262627;font-size:calc(var(--u)*15.500);font-weight:700;text-align:center}.sheet .act .ok{background:var(--red)}
+.sheet.bye{pointer-events:none}.bye .dim{opacity:0;transition:opacity .2s}.bye form{transform:translateY(100%);transition:transform .22s cubic-bezier(.5,0,.9,.5);animation:none}
 
 /* moments */
 .fly{position:fixed;z-index:20;padding:calc(var(--u)*7) calc(var(--u)*13);border-radius:calc(var(--u)*18);background:#fff;color:#0a0a0a;font-weight:800;font-size:calc(var(--u)*15);pointer-events:none;animation:fly 1.15s cubic-bezier(.2,.8,.2,1) forwards}
@@ -190,6 +203,7 @@ nav .pill{position:absolute;left:calc(var(--u)*8);bottom:0;width:calc((100% - ca
 @keyframes face{0%,62%{transform:scaleX(0)}84%{transform:scale(1.05)}100%{transform:none}}
 @keyframes after{0%,68%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
 @keyframes in{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
 @keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
 
 /* phone version: the backup buttons, and the install page that Safari shows */
@@ -210,7 +224,7 @@ nav .pill{position:absolute;left:calc(var(--u)*8);bottom:0;width:calc((100% - ca
  .room #him{left:calc(var(--u)*44);top:calc(var(--u)*82);width:calc(var(--u)*302);height:calc(var(--u)*281)}.room .says{top:calc(var(--u)*300)}
  #side{--u:1.12px;position:absolute;right:0;top:0;width:470px;height:100vh;overflow-y:auto;scrollbar-width:none}main{padding-top:26px}#stage.a:not(.off)~#side main{margin-top:0}
  nav{left:auto;right:calc((470px - 371*var(--u))/2);transform:none}.row:hover .n{color:#fff}
- #week,#party,#reveal,#pop{--u:1.1px}#week{align-items:center}#week form{border-radius:calc(var(--u)*30)}
+ .sheet,#party,#reveal,#pop{--u:1.1px}.sheet{display:flex;align-items:center;justify-content:center}.sheet form{position:relative;top:auto;width:560px;max-height:90vh;margin:0;border-radius:calc(var(--u)*30)}.typing .wkb{padding-bottom:calc(var(--u)*16)}.bye form{transform:translateY(100vh)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf{display:none}}
 </style>
@@ -710,25 +724,31 @@ function busy(g){
  const d=today(),all=week.filter(c=>c.day===dow(d));if(!all.length)return'';
  const on=all.filter(c=>!isOff(d,c.id)),off=all.filter(c=>isOff(d,c.id)),open=dueOn(d).filter(h=>!g.habits[h.id].today).map(h=>h.id);
  let s='';
- if(on.length){const f=fit(on,open,hhmm());
-  s+=`<section class="busy" aria-label="Today's commitments">${on.map(c=>`<header>${icon('clock')}<h2>${esc(c.name)} <small>${span(c.from,c.to)}${f.phase==='on'?', on now':f.phase==='after'?', done':''}</small></h2><button data-off="${esc(c.id)}" aria-label="${esc(c.name)} is off today">Off today</button></header>`).join('')}
+ if(on.length){const now=hhmm(),f=fit(on,open,now);
+  s+=`<section class="busy" aria-label="Today's commitments">${on.map(c=>`<header>${icon('clock')}<h2>${esc(c.name)} <small>${span(c.from,c.to)}${mins(now)>=mins(c.to)?', done':mins(now)>=mins(c.from)?', on now':''}</small></h2><button data-off="${esc(c.id)}" aria-label="${esc(c.name)} is off today">Off today</button></header>`).join('')}
   ${f.rows.length?`<dl>${f.rows.map(r=>`<div><dt>${r[0]}</dt> <dd>${listed(r[1].map((i,n)=>n?low(H[i].name):H[i].name))}</dd></div>`).join('')}</dl>`:''}</section>`}
  return s+off.map(c=>`<section class="busy off"><header>${icon('clock')}<h2>${esc(c.name)} is off today</h2><button data-off="${esc(c.id)}">Put it back</button></header></section>`).join('')}
 function toggleOff(id){const d=today(),v=!isOff(d,id);if(practice())trial.off=Object.assign({},trial.off,{[d+id]:v});else save(d,'off:'+id,v);keep();render()}
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+/* one sheet that slides up over a page that stays still. Redrawing it keeps the fields that are already there,
+   so adding, removing or a warning never makes it jump, and no field opens the keyboard by itself. */
 function weekForm(err){
- let e=$('#week');if(!e){e=document.createElement('div');e.id='week';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','wkh');document.body.append(e)}
- e.innerHTML=`<form novalidate><h2 id="wkh">Your week</h2><p>Fixed hours that show up on Today. They don't change your XP or your chains.</p>
- ${draft.map((c,i)=>`<fieldset><label class="n">Name<input id="wn${i}" data-w="${i}|name" maxlength="40" value="${esc(c.name)}" autocomplete="off"></label><label class="d">Day<select id="wd${i}" data-w="${i}|day">${DAYS.map((x,k)=>`<option value="${k}"${k===c.day?' selected':''}>${x}</option>`).join('')}</select></label><label>From<input id="wf${i}" type="time" data-w="${i}|from" value="${esc(c.from)}"></label><label>To<input id="wt${i}" type="time" data-w="${i}|to" value="${esc(c.to)}"></label><button type="button" class="textb" style="margin:0" data-drop="${i}">Remove</button></fieldset>`).join('')}
- ${err?`<p class="err" role="alert">${err}</p>`:''}<button type="button" class="wide" id="wkAdd" style="margin:0">Add a commitment</button>
- <div class="act"><button type="button" id="wkNo">Cancel</button><button type="submit" class="ok" id="wkOk">Save</button></div></form>`;
- e.querySelector('form').onsubmit=x=>{x.preventDefault();saveWeek()}}
-function openWeek(){draft=week.map(c=>Object.assign({},c));if(!draft.length)addRow();else weekForm();keep();const n=$('#week input');if(n)n.focus({preventScroll:true})}
-function addRow(){draft.push({id:'c'+Date.now().toString(36)+draft.length,name:'',day:1,from:'17:00',to:'21:00'});weekForm();keep();$('#wn'+(draft.length-1)).focus()}
-function closeWeek(){draft=null;const e=$('#week');if(e)e.remove();keep()}
+ let e=$('#week');if(!e){e=document.createElement('div');e.id='week';e.className='sheet';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','wkh');
+  e.innerHTML='<div class="dim"></div><form novalidate></form>';const f=e.lastChild;f.onsubmit=x=>{x.preventDefault();saveWeek()};
+  f.addEventListener('focusin',x=>{if(x.target.matches('input:not([type=time])'))e.classList.add('typing')});
+  document.body.append(e);document.documentElement.classList.add('still')}
+ fill(e.querySelector('form'),`<header><h2 id="wkh" tabindex="-1">Your week</h2><p>Fixed hours that show up on Today. They don't change your XP or your chains.</p></header>
+ <div class="wkb">${draft.map((c,i)=>`<fieldset data-k="${esc(c.id)}"><label>Name<input id="wn${i}" data-w="${i}|name" maxlength="40" value="${esc(c.name)}" autocomplete="off" enterkeyhint="done"></label><label>Day<select id="wd${i}" data-w="${i}|day">${DAYS.map((x,k)=>`<option value="${k}"${k===c.day?' selected':''}>${x}</option>`).join('')}</select></label><label class="t">From<input id="wf${i}" type="time" data-w="${i}|from" value="${esc(c.from)}"></label><label class="t">To<input id="wt${i}" type="time" data-w="${i}|to" value="${esc(c.to)}"></label><button type="button" class="textb" data-drop="${i}">Remove</button></fieldset>`).join('')}<button type="button" class="wide" id="wkAdd">Add a commitment</button></div>
+ <footer><p class="err" role="alert">${err||''}</p><div class="act"><button type="button" id="wkNo">Cancel</button><button type="submit" class="ok" id="wkOk">Save</button></div></footer>`)}
+function openWeek(){draft=week.map(c=>Object.assign({},c));if(!draft.length)blankRow();weekForm();keep();$('#wkh').focus({preventScroll:true})}
+function blankRow(){draft.push({id:'c'+Date.now().toString(36)+draft.length,name:'',day:1,from:'17:00',to:'21:00'})}
+function addRow(){blankRow();weekForm();keep();const b=$('#wkAdd');if(b.scrollIntoView)b.scrollIntoView({block:'end',behavior:calm()?'auto':'smooth'})}
+function closeWeek(){draft=null;keep();document.documentElement.classList.remove('still');const e=$('#week');if(!e)return;
+ const a=document.activeElement;if(a&&e.contains(a))a.blur();e.removeAttribute('id');e.setAttribute('aria-hidden','true');e.classList.add('bye');setTimeout(()=>e.remove(),calm()?0:230);
+ requestAnimationFrame(()=>scrollTo(scrollX,scrollY));setTimeout(()=>{const b=$('#editWeek');if(b&&!draft)b.focus({preventScroll:true})},0)}
 async function saveWeek(){
  const bad=draft.find(c=>!c.name.trim()||!c.from||!c.to||mins(c.to)<=mins(c.from));
- if(bad)return weekForm(!bad.name.trim()?'Give each commitment a name.':`${esc(bad.name)} needs an end time after its start.`);
+ if(bad){weekForm(!bad.name.trim()?'Give each commitment a name.':`${esc(bad.name)} needs an end time after its start.`);const n=$('#wn'+draft.indexOf(bad)),r=n&&n.closest('fieldset');if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});return}
  if(!db)return weekForm("Your week can't be saved right now.");
  const items=cleanWeek(draft);$('#wkOk').disabled=true;$('#wkOk').textContent='Saving';
  try{await db.doc('plan/week').set({items});week=items;closeWeek();render()}catch(e){if(draft)weekForm("That didn't save. Try again in a moment.")}}
