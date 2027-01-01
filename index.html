@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>10.0 Self</title>
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.png">
@@ -232,8 +234,11 @@ html.still,html.still body{overflow:hidden;overscroll-behavior:none}
 @keyframes up{from{transform:translateY(100%)}}
 @keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
 
+/* the sync sheet */
+.syc{display:grid;gap:calc(var(--u)*8)}.syc .ent+.ent{margin-top:0}.syc label,.syl label{display:block;margin-top:calc(var(--u)*8);color:var(--dim);font-size:calc(var(--u)*12.500);font-weight:400}.hush{-webkit-text-security:disc}.syl{margin:0;padding:0;list-style:none;counter-reset:n}.syl li{position:relative;counter-increment:n;padding:calc(var(--u)*11) 0 calc(var(--u)*11) calc(var(--u)*40);font-size:calc(var(--u)*15);font-weight:400;line-height:1.4}.syl li::before{content:counter(n);position:absolute;left:calc(var(--u)*4);top:calc(var(--u)*9);width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:var(--red);font-size:calc(var(--u)*13);font-weight:800;line-height:calc(var(--u)*25);text-align:center}.syl a{color:#fff;font-weight:700;text-underline-offset:calc(var(--u)*4)}.syl label{margin-top:0;color:#fff;font-size:calc(var(--u)*15)}.qr{width:min(calc(var(--u)*300),44vh);margin:0 auto}.qr svg{display:block;width:100%;border-radius:calc(var(--u)*14)}.sheet a:focus-visible{outline:2px solid var(--red)}
+#install li button{width:100%;height:calc(var(--u)*46);border-radius:calc(var(--u)*20);background:var(--red);font-weight:700;text-align:center}
 /* phone version: the backup buttons, and the install page that Safari shows */
-.safe{margin:calc(var(--u)*26) calc(var(--u)*8) 0;text-align:center;color:var(--dim);font-size:calc(var(--u)*12.500);font-weight:400}.safe div{display:flex;justify-content:center;gap:calc(var(--u)*9);margin-top:calc(var(--u)*12)}
+.safe{margin:calc(var(--u)*26) calc(var(--u)*8) 0;text-align:center;color:var(--dim);font-size:calc(var(--u)*12.500);font-weight:400}.safe div{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*9);margin-top:calc(var(--u)*12)}
 #install{position:fixed;z-index:50;top:0;right:0;bottom:0;left:0;overflow-y:auto;padding:calc(calc(var(--u)*70) + var(--sat)) calc(var(--u)*26) calc(var(--u)*110);background:radial-gradient(circle at 50% 0,#5b0d13,#12060800 60%),var(--bg);text-align:center}#install img{width:calc(var(--u)*120);height:calc(var(--u)*120);border-radius:calc(var(--u)*27);margin:0 auto}
 #install h1{margin-top:calc(var(--u)*22);font-size:calc(var(--u)*36);font-weight:800;letter-spacing:-.03em}#install p{margin-top:calc(var(--u)*6);color:#c3b9ba;font-weight:400}#install ol{margin-top:calc(var(--u)*28);list-style:none;counter-reset:n;text-align:left;display:grid;gap:calc(var(--u)*10)}
 #install li{counter-increment:n;padding:calc(var(--u)*15) calc(var(--u)*18) calc(var(--u)*15) calc(var(--u)*56);position:relative;border:1px solid var(--line);border-radius:calc(var(--u)*18);background:var(--card);font-weight:400}#install li::before{content:counter(n);position:absolute;left:calc(var(--u)*17);top:calc(var(--u)*12);width:calc(var(--u)*26);height:calc(var(--u)*26);border-radius:50%;background:var(--red);font-weight:800;line-height:calc(var(--u)*26);text-align:center}
@@ -248,11 +253,14 @@ html.still,html.still body{overflow:hidden;overscroll-behavior:none}
  .b #him{left:calc(var(--u)*64);top:calc(var(--u)*78);width:calc(var(--u)*262);height:calc(var(--u)*217)}.b .disc{left:calc(var(--u)*60);top:calc(var(--u)*132);width:calc(var(--u)*270);height:calc(var(--u)*270)}.b .says{top:calc(var(--u)*296)}.b .fade{top:calc(var(--u)*190)}.bang{left:calc(var(--u)*22);top:calc(var(--u)*196)}
  .c #him{left:calc(var(--u)*62);top:calc(var(--u)*72);width:calc(var(--u)*266);height:calc(var(--u)*247)}.c .disc{left:calc(var(--u)*56);top:calc(var(--u)*108);width:calc(var(--u)*278);height:calc(var(--u)*278)}.c .says{top:calc(var(--u)*300)}.c .fade{top:calc(var(--u)*234)}
  .room #him{left:calc(var(--u)*44);top:calc(var(--u)*82);width:calc(var(--u)*302);height:calc(var(--u)*281)}.room .says{top:calc(var(--u)*300)}
+ #side::after{content:"";position:fixed;z-index:9;right:0;bottom:0;width:470px;height:104px;background:linear-gradient(rgba(4,4,5,0),rgba(4,4,5,.92) 44%,var(--bg) 70%);pointer-events:none}
  #side{--u:1.12px;position:absolute;right:0;top:0;width:470px;height:100vh;overflow-y:auto;scrollbar-width:none}main{padding-top:26px}#stage.a:not(.off)~#side main{margin-top:0}
  nav{left:auto;right:calc((470px - 371*var(--u))/2);transform:none}.row:hover .n{color:#fff}
  .sheet,#party,#reveal,#prize,#pop{--u:1.1px}.sheet{display:flex;align-items:center;justify-content:center}.sheet form{position:relative;top:auto;width:560px;max-height:90vh;margin:0;border-radius:calc(var(--u)*30)}.typing .wkb{padding-bottom:calc(var(--u)*16)}.bye form{transform:translateY(100vh)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf{display:none}}
+/* dark scrollbars in a window on a computer */
+@media(hover:hover){html{color-scheme:dark;scrollbar-color:#3a3a3d transparent}.wkb{scrollbar-width:thin;scrollbar-color:#3a3a3d transparent}}
 </style>
 </head>
 <body>
@@ -278,7 +286,8 @@ window.PHONE=(()=>{
  const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&d.days&&d.plan?d:null}catch(e){return null}};
  const idb=()=>new Promise((ok,no)=>{if(!window.indexedDB)return no();const r=indexedDB.open('future-self',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=no});
  const second=async v=>{const b=await idb();return new Promise((ok,no)=>{const t=b.transaction('kv',v?'readwrite':'readonly'),s=t.objectStore('kv'),r=v?s.put(v,KEY):s.get(KEY);t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=no})};
- function write(next){try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){throw{code:'unavailable'}}data=next;second(copy(next)).catch(()=>{});tell()}
+ let changed=()=>{};
+ function write(next,quiet){try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){throw{code:'unavailable'}}data=next;second(copy(next)).catch(()=>{});tell();if(!quiet)changed()}
  const snap=c=>({docs:Object.keys(data[c]).sort().map(id=>({id,exists:true,data:()=>copy(data[c][id])})),metadata:{fromCache:false,hasPendingWrites:false}});
  const tell=()=>subs.forEach(([c,f])=>f(snap(c)));
  const merge=(a,b)=>{for(const k in b)b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'?merge(a[k],b[k]):a[k]=b[k];return a};
@@ -287,7 +296,7 @@ window.PHONE=(()=>{
  const doc=path=>{const[c,id]=path.split('/');
   if(path==='clock/now')return{acquire:async o=>({acquired:true,expiresAt:new Date(await serverTime()+o.ttlMs).toISOString()})};
   return{get:async()=>({exists:!!data[c][id],data:()=>copy(data[c][id]),metadata:{fromCache:false}}),
-   set:async v=>{const n=copy(data);n[c][id]=copy(v);write(n)},
+   set:async v=>{const n=copy(data);n[c][id]=path==='plan/week'?Object.assign({},copy(v),stampWeek(n[c][id],v,PHONE.now())):copy(v);write(n)},
    update:async v=>{if(!data[c][id])throw{code:'invalid_argument'};const n=copy(data);merge(n[c][id],copy(v));write(n)}}};
  const db={doc,collection:c=>({onSnapshot:f=>{subs.push([c,f]);setTimeout(()=>f(snap(c)),0)}})};
  async function open(){
@@ -309,7 +318,7 @@ window.PHONE=(()=>{
   const n=copy(data);let k=0;
   for(const d in b.data.days){const x=b.data.days[d];if(!DAY.test(d)||!x||!x.h||!x.t)continue;const y=n.days[d]=n.days[d]||{date:d,h:{},t:{},off:{}};y.h=y.h||{};y.t=y.t||{};
    for(const h in x.h)if(typeof x.t[h]==='number'&&!(y.t[h]>=x.t[h])){y.h[h]=x.h[h];y.t[h]=x.t[h];k++}
-   y.off=Object.assign({},x.off,y.off)}
+   y.off=Object.assign({},x.off,y.off);y.ot=Object.assign({},x.ot,y.ot)}
   const bw=b.data.plan&&b.data.plan.week,t=stamp();
   if(bw&&!n.plan.week)n.plan.week=copy(bw);
   // hours were typed on this phone before the log came back: earlier days keep the week they had in the backup
@@ -321,8 +330,13 @@ window.PHONE=(()=>{
  const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent),installed=navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode:standalone)').matches);
  const guide=iphone&&!installed;
  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
- return{backup,restore,guide}})();
-if(window.PHONE.guide)document.addEventListener('DOMContentLoaded',()=>{const e=document.createElement('div');e.id='install';e.innerHTML=`<img src="icon-512.png" alt="" width="120" height="120"><h1>Install 10.0 Self.</h1><p>Your log lives in the app on your home screen.</p><ol><li>Tap <b>Share</b> in Safari. It can be behind the three dots.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>10.0 Self</b> from your home screen.</li></ol>`;document.body.append(e)});
+ /* for sync: read everything, and take in what another device knows */
+ const absorb=x=>{const n=mergeLog(data,x||{},torontoToday(new Date(PHONE.now())));if(canon(n)!==canon(data))write(n,true)};
+ return{backup,restore,guide,now:()=>Date.now(),ready:()=>!!data,data:()=>copy(data),absorb,onChange:f=>{changed=f}}})();
+/* a pairing link puts its code after the #. It is taken out of the address at once, so it stays in no history */
+window.PAIR='';if(location.hash.startsWith('#pair=')){window.PAIR=decodeURIComponent(location.hash.slice(6));history.replaceState(null,'',location.pathname)}
+if(window.PHONE.guide&&window.PAIR)document.addEventListener('DOMContentLoaded',()=>{const e=document.createElement('div');e.id='install';e.innerHTML=`<img src="icon-512.png" alt="" width="120" height="120"><h1>Connect this iPhone.</h1><p>Two steps, and both devices keep the same log.</p><ol><li><button id="copyPair">Copy the code</button></li><li>Open <b>10.0 Self</b> from your home screen, go to <b>Stats</b>, tap <b>Sync my devices</b>, then <b>Paste the code</b>.</li></ol>`;document.body.append(e);const b=document.getElementById('copyPair');b.onclick=()=>navigator.clipboard.writeText(window.PAIR).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy did not work. Try once more'})});
+else if(window.PHONE.guide)document.addEventListener('DOMContentLoaded',()=>{const e=document.createElement('div');e.id='install';e.innerHTML=`<img src="icon-512.png" alt="" width="120" height="120"><h1>Install 10.0 Self.</h1><p>Your log lives in the app on your home screen.</p><ol><li>Tap <b>Share</b> in Safari. It can be behind the three dots.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>10.0 Self</b> from your home screen.</li></ol>`;document.body.append(e)});
 
 </script>
 <script>
@@ -372,7 +386,7 @@ function compute(log,today,start,ask){
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3);
 const clock=(t,noon)=>{const m=mins(t),h=Math.floor(m/60),x=(h%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'');return noon===false?x:x+(h<12?' AM':' PM')};
 const span=(a,b)=>(mins(a)<720)===(mins(b)<720)?`${clock(a,false)} to ${clock(b)}`:`${clock(a)} to ${clock(b)}`;
-const cleanWeek=a=>Array.isArray(a)?a.filter(c=>c&&typeof c.name==='string'&&c.name.trim()&&Number.isInteger(c.day)&&c.day>=0&&c.day<7&&/^\d\d:\d\d$/.test(c.from)&&/^\d\d:\d\d$/.test(c.to)&&mins(c.to)>mins(c.from)).slice(0,20).map((c,i)=>({id:/^[\w-]{1,40}$/.test(c.id)?c.id:'c'+i,name:c.name.trim().slice(0,40),day:c.day,from:c.from,to:c.to})).sort((a,b)=>(a.day+6)%7-(b.day+6)%7||(a.from<b.from?-1:1)):[];
+const cleanWeek=a=>Array.isArray(a)?a.filter(c=>c&&typeof c.name==='string'&&c.name.trim()&&Number.isInteger(c.day)&&c.day>=0&&c.day<7&&/^\d\d:\d\d$/.test(c.from)&&/^\d\d:\d\d$/.test(c.to)&&mins(c.to)>mins(c.from)).slice(0,20).map((c,i)=>({id:/^[\w-]{1,40}$/.test(c.id)?c.id:'c'+i,name:c.name.trim().slice(0,40),day:c.day,from:c.from,to:c.to})).sort((a,b)=>(a.day+6)%7-(b.day+6)%7||(a.from+a.to+a.id<b.from+b.to+b.id?-1:1)):[];
 /* ---------- busy days ----------
    Fixed hours make a day lighter by themselves, in the owner's order of priorities. Of the habits due that day, the first
    few stay Full, Short is enough for the next ones, and the rest are optional: skipping one breaks no chain and blocks no
@@ -435,6 +449,140 @@ function fit(items,openIds,now){
  if(phase==='on'&&late&&rows.length===2)return{phase,rows:[[`After ${clock(to)}`,free.concat(bed)]]};
  return{phase,rows}}
 const torontoTime=now=>{const p={};new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now||new Date()).forEach(x=>p[x.type]=x.value);return `${p.hour}:${p.minute}`};
+
+/* Two devices, one log. Merging is a union: every tap carries its time and the newer one wins, habit by habit, so the order
+   in which devices meet doesn't matter and nothing is ever wiped. Pure functions, no network. */
+const sorted=x=>Array.isArray(x)?x.map(sorted):x&&typeof x==='object'?Object.keys(x).sort().reduce((o,k)=>{if(x[k]!==undefined)o[k]=sorted(x[k]);return o},{}):x;
+const canon=x=>JSON.stringify(sorted(x));
+const isDay=d=>/^\d{4}-\d\d-\d\d$/.test(d),num=n=>typeof n==='number'&&n>0?n:0;
+/* does b win over a? The same moment on both is settled the same way on every device */
+const beats=(a,ta,b,tb)=>num(tb)!==num(ta)?num(tb)>num(ta):canon(b)>canon(a);
+function mergeDay(a,b,d){
+ const o={date:d,h:{},t:{},off:{},ot:{}};
+ for(const x of[a,b]){if(!x)continue;
+  for(const h in x.h||{}){const v=x.h[h],t=num((x.t||{})[h]);if(!['full','short','none'].includes(v)||!t)continue;if(!(h in o.h)||beats(o.h[h],o.t[h],v,t)){o.h[h]=v;o.t[h]=t}}
+  for(const i in x.off||{}){const v=x.off[i],t=num((x.ot||{})[i]);if(typeof v!=='boolean')continue;if(!(i in o.off)||beats(o.off[i],o.ot[i],v,t)){o.off[i]=v;o.ot[i]=t}}}
+ return o}
+/* the week: {items, h: the versions by date, m: when each part last changed {i: items, g: removed, o: order, v: versions}} */
+const plain=c=>({id:c.id,name:c.name,day:c.day,from:c.from,to:c.to});
+const meta=w=>{const m=w&&w.m||{};return{i:Object.assign({},m.i),g:Object.assign({},m.g),o:num(m.o),v:Object.assign({},m.v)}};
+const fullWeek=w=>{const items=cleanWeek(w&&w.items).map(plain);let h=cleanHist(w&&w.h);if(!h.length)h=[{from:START,w:bare(items),o:ORDER.slice()}];return{items,h,m:meta(w)}};
+/* notes what changed between the saved week and the one about to be saved */
+function stampWeek(prev,next,now){
+ const p=prev?fullWeek(prev):{items:[],h:[],m:meta()},n=fullWeek(next),m=p.m,had=Object.fromEntries(p.items.map(c=>[c.id,c]));
+ for(const c of n.items){if(!had[c.id]||canon(had[c.id])!==canon(c)){m.i[c.id]=now;delete m.g[c.id]}delete had[c.id]}
+ for(const i in had){m.g[i]=now;delete m.i[i]}
+ const o=h=>h.length?canon(h[h.length-1].o):canon(ORDER);if(o(p.h)!==o(n.h))m.o=now;
+ const old=Object.fromEntries(p.h.map(v=>[v.from,canon(v)]));for(const v of n.h)if(old[v.from]!==canon(v)&&(prev||v.from!==START||v.w.length))m.v[v.from]=now;
+ return{items:n.items,h:n.h,m}}
+function mergeWeek(a,b,today){
+ if(!a||!b)return a||b;if(canon(a)===canon(b))return a;
+ const A=fullWeek(a),B=fullWeek(b),m={i:{},g:{},o:Math.max(A.m.o,B.m.o),v:{}},by={};
+ for(const w of[A,B])for(const i in w.m.g)m.g[i]=Math.max(num(m.g[i]),num(w.m.g[i]));
+ for(const w of[A,B])for(const c of w.items){const t=num(w.m.i[c.id]);if(!by[c.id]||beats(by[c.id],m.i[c.id],c,t)){by[c.id]=c;m.i[c.id]=t}}
+ for(const i in m.g)if(by[i]){if(m.g[i]>=num(m.i[i])){delete by[i];delete m.i[i]}else delete m.g[i]}
+ // the same commitment typed on both devices is one commitment
+ const same={};for(const i of Object.keys(by).sort()){const c=by[i],k=canon([c.name.toLowerCase(),c.day,c.from,c.to]);if(same[k]){delete by[i];delete m.i[i]}else same[k]=1}
+ const items=cleanWeek(Object.values(by)).map(plain),oA=A.h[A.h.length-1].o,oB=B.h[B.h.length-1].o,o=beats(oA,A.m.o,oB,B.m.o)?oB:oA,ver={};
+ for(const w of[A,B])for(const v of w.h){const t=num(w.m.v[v.from]);if(!ver[v.from]||beats(ver[v.from],m.v[v.from],v,t)){ver[v.from]=v;m.v[v.from]=t}}
+ let h=Object.values(ver).sort((x,y)=>x.from<y.from?-1:1);const last=h[h.length-1],key=v=>canon([v.w.map(canon).sort(),v.o]);
+ if(key(last)!==key({w:bare(items),o})){let from=today<START?START:today;if(from<last.from)from=last.from;
+  h=nextHist(h,from,items,o);m.v[from]=Math.max(0,m.o,...Object.values(m.i).map(num),...Object.values(m.g).map(num),...Object.values(m.v).map(num))}
+ return{items,h,m}}
+function mergeLog(a,b,today){
+ const days={};for(const d of new Set([...Object.keys(a.days||{}),...Object.keys(b.days||{})])){const x=(a.days||{})[d],y=(b.days||{})[d];if(isDay(d))days[d]=x&&y&&canon(x)===canon(y)?x:mergeDay(x,y,d)}
+ const w=mergeWeek((a.plan||{}).week,(b.plan||{}).week,today);return{days,plan:w?Object.assign({},a.plan,{week:w}):Object.assign({},a.plan)}}
+/* small pieces, one a month, so a tap sends a few hundred bytes and not the whole year */
+function pieces(data){const o={};for(const d in data.days||{})if(isDay(d)){const k=d.slice(0,7);(o[k]=o[k]||{days:{}}).days[d]=mergeDay(data.days[d],null,d)}if(data.plan&&data.plan.week)o.week={plan:{week:fullWeek(data.plan.week)}};return o}
+
+/* a QR code for the pairing link. Byte mode, level L, versions 1 to 20. Returns rows of 0 and 1. */
+function qr(text){
+ const data=[...new TextEncoder().encode(text)],EC=[7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28],BL=[1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8];
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>1){const n=(v/7|0)+2;r-=(25*n-10)*n-55;if(v>6)r-=36}return r};
+ let v=1;for(;;v++){if(v>20)throw new Error('too long');const cap=(raw(v)>>3)-EC[v-1]*BL[v-1];if(data.length+(v<10?2:3)<=cap)break}
+ const size=17+4*v,cap=(raw(v)>>3)-EC[v-1]*BL[v-1],bits=[];const put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>>i&1)};
+ put(4,4);put(data.length,v<10?8:16);data.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);for(let p=236;bits.length<cap*8;p^=236^17)put(p,8);
+ const words=[];for(let i=0;i<bits.length;i+=8)words.push(parseInt(bits.slice(i,i+8).join(''),2));
+ // error correction
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>>7)*285;z^=(y>>>i&1)*x}return z},deg=EC[v-1],gen=Array(deg).fill(0);gen[deg-1]=1;let root=1;
+ for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){gen[j]=mul(gen[j],root);if(j+1<deg)gen[j]^=gen[j+1]}root=mul(root,2)}
+ const nb=BL[v-1],total=raw(v)>>3,short=nb-total%nb,len=(total/nb|0),blocks=[];
+ for(let i=0,k=0;i<nb;i++){const d=words.slice(k,k+=len-deg+(i<short?0:1)),e=Array(deg).fill(0);for(const b of d){const f=b^e.shift();e.push(0);gen.forEach((c,j)=>e[j]^=mul(c,f))}blocks.push([d,e])}
+ const out=[];for(let i=0;i<=len-deg;i++)blocks.forEach(b=>{if(i<b[0].length)out.push(b[0][i])});for(let i=0;i<deg;i++)blocks.forEach(b=>out.push(b[1][i]));
+ // the picture
+ const M=Array.from({length:size},()=>Array(size).fill(0)),F=Array.from({length:size},()=>Array(size).fill(false)),set=(x,y,b)=>{if(x>=0&&y>=0&&x<size&&y<size){M[y][x]=b?1:0;F[y][x]=true}};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ for(const[cx,cy]of[[3,3],[size-4,3],[3,size-4]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!==2&&d!==4)}
+ if(v>1){const n=(v/7|0)+2,step=Math.ceil((v*4+4)/(n*2-2))*2,p=[6];for(let q=size-7;p.length<n;q-=step)p.splice(1,0,q);
+  p.forEach((cx,i)=>p.forEach((cy,j)=>{if(i===0&&j===0||i===0&&j===n-1||i===n-1&&j===0)return;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(cx+x,cy+y,Math.max(Math.abs(x),Math.abs(y))!==1)}))}
+ const format=mask=>{const d=1<<3|mask;let r=d;for(let i=0;i<10;i++)r=r<<1^(r>>>9)*0x537;const b=(d<<10|r)^0x5412,g=i=>b>>>i&1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,1)};
+ format(0);if(v>=7){let r=v;for(let i=0;i<12;i++)r=r<<1^(r>>>11)*0x1f25;const b=v<<12|r;for(let i=0;i<18;i++){const x=size-11+i%3,y=i/3|0;set(x,y,b>>>i&1);set(y,x,b>>>i&1)}}
+ let k=0;for(let r=size-1;r>=1;r-=2){if(r===6)r=5;for(let t=0;t<size;t++)for(let j=0;j<2;j++){const x=r-j,y=(r+1&2)===0?size-1-t:t;if(!F[y][x]&&k<out.length*8){M[y][x]=out[k>>3]>>>7-(k&7)&1;k++}}}
+ const rule=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
+ const flip=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&rule[m](x,y)===0)M[y][x]^=1};
+ const score=()=>{let s=0,dark=0;const line=a=>{let run=1;for(let i=1;i<=size;i++){if(i<size&&a[i]===a[i-1])run++;else{if(run>=5)s+=run-2;run=1}}const t=a.join('');for(let i=0;i+11<=size;i++){const q=t.substr(i,11);if(q==='10111010000'||q==='00001011101')s+=40}};
+  for(let y=0;y<size;y++){line(M[y]);line(M.map(r=>r[y]));for(let x=0;x<size;x++){dark+=M[y][x];if(x&&y&&M[y][x]===M[y-1][x]&&M[y][x]===M[y][x-1]&&M[y][x]===M[y-1][x-1])s+=3}}
+  return s+Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10};
+ let best=0,low=1/0;for(let m=0;m<8;m++){format(m);flip(m);const s=score();if(s<low){low=s;best=m}flip(m)}format(best);flip(best);return M}
+/* Sync between the owner's own devices. The log is locked on the device (AES-GCM, a key that never leaves the owner's
+   devices) and the locked pieces sit in a private repository of the owner's GitHub account. Nothing in this public file opens
+   anything: the GitHub key and the lock key are typed or scanned on each device and stay in its own storage. */
+window.SYNC=(()=>{
+ const API='https://api.github.com',REPO='ten-self-log',BOX='future-self-sync',te=new TextEncoder(),td=new TextDecoder();
+ const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const url64=s=>s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),std=s=>s.replace(/-/g,'+').replace(/_/g,'/');
+ let me=null,state='off',last=0,subs=[],running=null,again=false,timer=0;
+ try{me=JSON.parse(localStorage.getItem(BOX)||'null')}catch(e){}if(me&&!(me.login&&me.token&&me.key))me=null;if(me)state='busy';
+ const keep=()=>{try{me?localStorage.setItem(BOX,JSON.stringify(me)):localStorage.removeItem(BOX)}catch(e){}};
+ const say=s=>{if(s==='ok')last=Date.now();state=s;subs.forEach(f=>f())};
+ const oops=(kind,status)=>Object.assign(new Error(kind),{kind,status});
+ async function ask(path,o={},who=me){let r;const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  try{r=await fetch(API+path,{method:o.method||'GET',cache:'no-store',signal:c.signal,body:o.body?JSON.stringify(o.body):undefined,headers:Object.assign({Authorization:'Bearer '+who.token,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json'},o.etag?{'If-None-Match':o.etag}:{})})}catch(e){throw oops('offline')}finally{clearTimeout(t)}
+  if(r.status===401)throw oops('key',401);if(r.status===429||r.status===403&&r.headers.get('x-ratelimit-remaining')==='0'||r.status>=500)throw oops('offline',r.status);if(r.status===403)throw oops('key',403);return r}
+ /* the lock. The piece's name is sealed in, so one piece can't stand in for another */
+ const keys={},cryptoKey=k=>keys[k]||(keys[k]=crypto.subtle.importKey('raw',un(std(k)),'AES-GCM',false,['encrypt','decrypt']));
+ async function lock(name,x){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(name)},await cryptoKey(me.key),te.encode(canon(x)))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)}
+ async function unlock(name,s){try{const u=un(s.trim());return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12),additionalData:te.encode(name)},await cryptoKey(me.key),u.slice(12))))}catch(e){throw oops('locked')}}
+ const dir=()=>`/repos/${me.login}/${REPO}/contents/`;
+ let tag='';
+ async function list(){const r=await ask(dir(),{etag:me.etag});tag=me.etag;if(r.status===304)return null;
+  if(r.status===404){const j=await r.json().catch(()=>({}));if(/empty/i.test(j.message||''))return[];throw oops('gone',404)}
+  if(!r.ok)throw oops('offline',r.status);const j=await r.json();tag=r.headers.get('etag')||'';return j.filter(f=>f.type==='file'&&/^(week|\d{4}-\d\d)\.log$/.test(f.name)).map(f=>({name:f.name.slice(0,-4),sha:f.sha}))}
+ /* one round: take what is new, merge it, send what the others don't have yet */
+ async function round(){
+  me.known=me.known||{};const files=await list();
+  for(const f of files||[]){const k=me.known[f.name];if(k&&(k.sha===f.sha||(k.past||[]).includes(f.sha)))continue;
+   const r=await ask(dir()+f.name+'.log',{raw:true});if(!r.ok)throw oops('offline',r.status);
+   const x=await unlock(f.name,await r.text());PHONE.absorb(x);me.known[f.name]={sha:f.sha,seen:canon(x),past:k?[k.sha,...(k.past||[])].slice(0,6):[]}}
+  me.etag=tag;keep();       // only now: a round that broke off looks at everything again
+  const mine=pieces(PHONE.data());
+  for(const name in mine){const k=me.known[name],now=canon(mine[name]);if(k&&k.seen===now)continue;
+   const r=await ask(dir()+name+'.log',{method:'PUT',body:Object.assign({message:'sync',content:b64(te.encode(await lock(name,mine[name])))},k?{sha:k.sha}:{})});
+   if(r.status===409||r.status===422){me.etag='';delete me.known[name];return false}       // the other device was faster: take its piece first
+   if(r.status===404)throw oops('gone',404);if(!r.ok)throw oops('offline',r.status);
+   const j=await r.json();me.known[name]={sha:j.content.sha,seen:now,past:k?[k.sha,...(k.past||[])].slice(0,6):[]};keep()}
+  return true}
+ const alone=f=>navigator.locks?navigator.locks.request('future-self-sync',f):f();
+ function now(){clearTimeout(timer);if(!me||!PHONE.ready())return Promise.resolve();if(running){again=true;return running}
+  const who=me;if(state!=='ok')say('busy');
+  return running=alone(async()=>{for(let i=0;i<6;i++){if(me!==who||await round())return;await new Promise(r=>setTimeout(r,300+500*i))}throw oops('offline')}).then(()=>{if(me===who){keep();say('ok')}},e=>{if(me===who){keep();say(e.kind||'offline')}}).then(()=>{running=null;if(again){again=false;return now()}})}
+ const soon=()=>{if(!me)return;clearTimeout(timer);timer=setTimeout(now,1500)};
+ const code=()=>me?`TEN1.${me.login}.${me.token}.${me.key}`:'';
+ const read=s=>{const m=/TEN1\.([\w-]{1,39})\.([\w]{20,255})\.([\w-]{43})/.exec(s||'');return m&&{login:m[1],token:m[2],key:m[3]}};
+ async function check(who){const r=await ask(`/repos/${who.login}/${REPO}`,{},who);if(r.status===404)throw oops('place');if(!r.ok)throw oops('offline');const j=await r.json();if(!j.private)throw oops('public');if(j.permissions&&!j.permissions.push)throw oops('write')}
+ async function join(who){const was=me;me=Object.assign({known:{},etag:''},who);try{await alone(async()=>{for(let i=0;i<4&&!await round();i++);})}catch(e){me=was;throw e}keep();last=Date.now();say('ok');return now()}
+ /* the first device: makes the lock. Later ones: take the code from a device that is already in */
+ async function first(token){token=(token||'').trim();if(!/^github_pat_\w{20,}$/.test(token))throw oops('shape');const u=await ask('/user',{},{token});if(!u.ok)throw oops('key');const who={login:(await u.json()).login,token};await check(who);
+  const was=me;if(was&&was.login===who.login){who.key=was.key;return join(who)}       // a new key for GitHub, the same lock
+  me=Object.assign({known:{},etag:''},who);let f;try{f=await list()}finally{me=was}if(f&&f.length)throw oops('taken');
+  who.key=url64(b64(crypto.getRandomValues(new Uint8Array(32))));return join(who)}
+ async function other(text){const who=read(text);if(!who)throw oops('code');await check(who);return join(who)}
+ function stop(){me=null;keep();say('off')}
+ document.addEventListener('visibilitychange',()=>{if(me)now()});addEventListener('online',()=>{if(me)now()});
+ setInterval(()=>{if(me&&!document.hidden)now()},20000);
+ return{first,other,stop,now,soon,code,read,on:f=>subs.push(f),get state(){return state},get last(){return last},get login(){return me&&me.login},link:()=>location.origin+location.pathname.replace(/index\.html$/,'')+'#pair='+code()}})();
 
 </script>
 <script>
@@ -728,7 +876,7 @@ const canEdit=d=>d>=START&&(d===today()||d===addDays(today(),-1));   // today an
 
 /* ---------- saving ---------- */
 const queues={};
-const patch=(h,v,at)=>h.startsWith('off:')?{off:{[h.slice(4)]:v}}:{h:{[h]:v},t:{[h]:at}};
+const patch=(h,v,at)=>h.startsWith('off:')?Object.assign({off:{[h.slice(4)]:v}},window.PHONE?{ot:{[h.slice(4)]:at}}:{}):{h:{[h]:v},t:{[h]:at}};
 const keepLocal=(d,h,v,at)=>{if(h.startsWith('off:'))offs[d]=Object.assign({},offs[d],{[h.slice(4)]:v});else{store[d]=Object.assign({},store[d],{[h]:v});stamps[d]=Object.assign({},stamps[d],{[h]:at})}};
 /* a log counts only if it was tapped on its own day or the day after */
 const inTime=(d,at)=>{if(typeof at!=='number'||!(at>0))return false;const on=torontoToday(new Date(at));return on===d||on===addDays(d,1)};
@@ -745,7 +893,7 @@ async function put(d,h,v,at,again){
  catch(e){
   let gone=!!e&&e.code==='invalid_argument';
   if(!gone){await wait(700+Math.random()*600);const x=await ref.get();gone=!x.exists&&!(x.metadata&&x.metadata.fromCache)}
-  if(gone)await ref.set({date:d,h:Object.assign({},store[d],p.h),t:Object.assign({},stamps[d],p.t),off:Object.assign({},offs[d],p.off)}); // first entry of that day
+  if(gone)await ref.set({date:d,h:Object.assign({},store[d],p.h),t:Object.assign({},stamps[d],p.t),off:Object.assign({},offs[d],p.off),...(p.ot?{ot:p.ot}:{})}); // first entry of that day
   else if(!again)await put(d,h,v,at,true);
   else throw e}}
 function save(d,h,v,at){
@@ -990,6 +1138,7 @@ function notes(){
  else if(link==='none'||link==='lost')s+=`<div class="note bad">${window.PHONE?"This phone isn't letting the app save. Close it and open it again from your home screen, not in a private tab.":"Your log can't be reached from here. Close this page, open it again while signed in to Claude, and it will come back."}</div>`;
  else if(link==='late')s+=`<div class="note">Your log is slow to load. What you see may be out of date.</div>`;
  const slow=Object.keys(pend).filter(k=>!(k in failed)&&nowMs()-pendAt[k]>8000).length;
+ if(broken())s+=`<div class="note bad">${SYNCED[SY.state]} Nothing is lost: this device keeps its own log.<div class="row"><button id="syncOpen">Connect again</button></div></div>`;
  if(slow)s+=`<div class="note">Still saving ${slow===1?'your last log':slow+' logs'}. It's kept on this device until it goes through.</div>`;
  if(Object.keys(failed).length)s+=`<div class="note bad">${Object.keys(failed).length===1?'One log':Object.keys(failed).length+' logs'} didn't save yet. It's kept on this device, and I'll keep trying.<div class="row"><button id="retry">Try again</button></div></div>`;
  return s}
@@ -1013,8 +1162,30 @@ function vCalendar(g){
  ${past.length||soon?`<div class="key">${past.length?`<span><i class="day g"></i>All done</span><span><i class="day p"><i style="height:50%"></i></i>Some done</span><span><i class="day x">${FISSURE}</i>Nothing done</span>`:''}${soon?'<span><s></s>Commitment</span>':''}</div>`:''}
  ${m!==t.slice(0,7)?`<p class="foot"><button class="txt" id="thisMonth">Back to ${nice(t,{weekday:undefined,day:undefined})}</button></p>`:''}
  ${s.slice(0,7)===m?`<div class="dhead" id="dayPanel"><h2>${nice(s)}</h2><span>${s>t?`${x.due} to do`:`${x.done} of ${x.due}, ${x.xp} XP`}</span></div><p class="sum">${s>t?'You can log this day when it comes.':s===t?'Today.':canEdit(s)?'You can still log or fix yesterday until midnight.':'This day is closed. Only today and yesterday can be changed.'}</p>${s>=t&&onDay(s).length?`<div class="ents" data-k="ents">${onDay(s).map(entry).join('')}</div>`:''}<div class="list">${HABITS.map(h=>card(g,h,s)).join('')}</div>`:''}${prac()}`}
-/* phone version only: the log lives on the phone, so it can be saved to a file and brought back */
-const keepsafe=()=>window.PHONE?`<div class="safe" data-k="safe"><p>Your log is saved on this phone. Keep a backup in Files now and then.</p><div><button class="txt" id="backup">Save a backup</button><button class="txt" id="restore">Restore a backup</button></div></div>`:'';
+/* phone version only: the log lives on the device, so it can be saved to a file and brought back */
+const SY=window.SYNC||null,device=()=>/iPhone|Android.*Mobile/.test(navigator.userAgent)?'phone':/iPad/.test(navigator.userAgent)?'tablet':'computer';
+const SYNCED={ok:'Your devices are in sync.',busy:'Syncing.',offline:'No connection right now. Your logs are safe here and will sync later.',key:'Sync stopped, because GitHub no longer takes the key.',gone:"Sync stopped, because the place for your log can't be found.",locked:'Sync stopped, because this device has another code.'};
+const broken=()=>SY&&['key','gone','locked'].includes(SY.state);
+const keepsafe=()=>window.PHONE?`<div class="safe" data-k="safe"><p>${SY&&SY.state!=='off'?SYNCED[SY.state]:`Your log is saved on this ${device()}. Keep a backup now and then.`}</p>${SY?`<div><button class="txt" id="syncOpen">${SY.state==='off'?'Sync my devices':'Sync settings'}</button></div>`:''}<div><button class="txt" id="backup">Save a backup</button><button class="txt" id="restore">Restore a backup</button></div></div>`:'';
+/* the sync sheet: off, first (makes the connection), code (shows it to the next device), paste, on */
+let syMode='';const syClose=()=>{syMode='';const e=$('#sync');if(!e)return;document.documentElement.classList.remove('still');e.remove();requestAnimationFrame(()=>scrollTo(scrollX,scrollY))};
+const KEYPAGE='https://github.com/settings/personal-access-tokens/new?name=10.0%20Self&description=Lets%2010.0%20Self%20keep%20its%20locked%20log%20in%20one%20private%20place&expires_in=none&contents=write';
+const SYERR={shape:"That isn't the key. It starts with github_pat_.",key:"GitHub didn't take that key. Make a new one and paste it again.",place:"That key can't see ten-self-log. Make a new one and choose ten-self-log under Repository access.",public:'ten-self-log has to be private. Change it on GitHub first.',write:'That key can only look. Make a new one from the link above.',taken:'Your log is already there. Use the code from the device that is connected.',code:"That isn't a full code. Copy it again on your other device.",locked:"That code doesn't open your log. Copy it again on your other device.",offline:"GitHub can't be reached right now. Try again in a moment.",gone:"The place for your log can't be found."};
+function syncSheet(mode,err,busy){
+ syMode=mode;let e=$('#sync');if(!e){e=document.createElement('div');e.id='sync';e.className='sheet';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','syh');e.innerHTML='<div class="dim"></div><form novalidate></form>';e.lastChild.onsubmit=x=>{x.preventDefault();syGo()};document.body.append(e);document.documentElement.classList.add('still')}
+ const T={off:['Sync my devices','Your phone and your computer keep the same log by themselves.'],first:['First device','You do this once, in about a minute.'],paste:['Connect this device',window.PAIR&&SY.read(PAIR)?`This connects to the log of ${esc(SY.read(PAIR).login)} on GitHub.`:'Use the code from the device that is already connected.'],code:['Add a device','Point your iPhone camera at this code, then follow the page that opens.'],on:['Sync',SYNCED[SY.state]]}[mode];
+ const B={off:`<div class="syc"><button type="button" class="ent" data-sy="first"><span class="md"><span class="n">This is my first device</span><span class="ch">Easiest on your computer</span></span>${GO}</button><button type="button" class="ent" data-sy="paste"><span class="md"><span class="n">I have a code</span><span class="ch">From the device that is already connected</span></span>${GO}</button></div><p class="fine">Your log is locked on your device before it leaves, and it's kept in a private place in your own GitHub account. Only your devices can open it.</p>`,
+  first:`<ol class="syl"><li><a href="${KEYPAGE}" target="_blank" rel="noopener noreferrer">Open the key page on GitHub</a></li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then <b>ten-self-log</b>.</li><li>Click <b>Generate token</b> and copy it.</li><li><label for="syIn">Paste it here</label><input id="syIn" autocomplete="off" autocapitalize="off" spellcheck="false" class="hush"></li></ol>`,
+  paste:`<div class="syc"><button type="button" class="wide" id="syPaste">Paste the code</button><label>Or paste it in this box<input id="syIn" autocomplete="off" autocapitalize="off" spellcheck="false" class="hush"></label></div>`,
+  code:`<div class="qr" role="img" aria-label="Code for your other device"></div><p class="fine">Anyone with this code can open your log, so don't share a picture of it. For another computer, copy the code and paste it there.</p>`,
+  on:`<div class="syc"><button type="button" class="ent" data-sy="code"><span class="md"><span class="n">Add a device</span><span class="ch">Shows a code to scan</span></span>${GO}</button>${broken()?`<button type="button" class="ent" data-sy="first"><span class="md"><span class="n">Connect again</span><span class="ch">With a new key</span></span>${GO}</button><button type="button" class="ent" data-sy="paste"><span class="md"><span class="n">I have a code</span><span class="ch">From a device that still syncs</span></span>${GO}</button>`:''}<button type="button" class="textb" id="syStop">Stop syncing on this device</button></div>`}[mode];
+ const A={off:['Close'],first:['Back','Connect'],paste:['Back','Connect'],code:['Copy the code','Done'],on:['Sync now','Done']}[mode],I={off:['syX'],first:['syBack','syOk'],paste:['syBack','syOk'],code:['syCopy','syX'],on:['syNow','syX']}[mode];
+ fill(e.querySelector('form'),`<header><h2 id="syh" tabindex="-1">${T[0]}</h2><p>${T[1]}</p></header><div class="wkb" data-k="sy-${mode}">${B}</div><footer><p class="err" role="alert">${err?SYERR[err]||SYERR.offline:''}</p><div class="act">${A.map((t,i)=>`<button type="${I[i]==='syOk'?'submit':'button'}" id="${I[i]}"${i===A.length-1?' class="ok"':''}${busy?' disabled':''}>${busy&&I[i]==='syOk'?'Connecting':t}</button>`).join('')}</div></footer>`);
+ if(mode==='code'){const m=qr(SY.link()),n=m.length;e.querySelector('.qr').innerHTML=`<svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges"><path fill="#fff" d="M-4-4h${n+8}v${n+8}h-${n+8}z"/><path d="${m.map((r,y)=>r.map((b,x)=>b?`M${x} ${y}h1v1h-1z`:'').join('')).join('')}"/></svg>`}
+ if(!busy&&!err){const h=$('#syh');if(h)h.focus({preventScroll:true})}}
+async function syGo(text){const m=syMode,v=text||($('#syIn')||{}).value;if(m!=='first'&&m!=='paste')return;syncSheet(m,'',true);
+ try{await(m==='first'?SY.first(v):SY.other(v));if(syMode===m)syncSheet(m==='first'?'code':'on')}catch(x){if(syMode===m)syncSheet(m,x.kind||'offline')}}
+if(SY){PHONE.now=()=>nowMs();PHONE.onChange(()=>SY.soon());SY.on(()=>{render();if(syMode==='on')syncSheet('on')})}
 function bringBack(){const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{if(f.files[0])pop('','Restore a backup',PHONE.restore(await f.files[0].text()));render()};f.click()}
 function vStats(g){
  const hs=HABITS.map(h=>[h,g.habits[h.id]]),best=Math.max(...hs.map(x=>x[1].best)),mm=Math.max(...hs.map(x=>x[1].missed)),worst=hs.filter(x=>x[1].missed===mm),n=Object.keys(g.days).length;
@@ -1083,12 +1254,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.id==='wkNo')back();
  else if(b.id==='wkDrop')dropItem();
  else if(b.id==='wkBack')putWeek(week.concat(draft.gone),()=>showWeek());
+ else if(b.id==='syncOpen')syncSheet(SY.state==='off'?'off':'on');
+ else if(x.sy)syncSheet(x.sy);
+ else if(b.id==='syBack')syncSheet(SY.state==='off'?'off':'on');
+ else if(b.id==='syX')syClose();
+ else if(b.id==='syNow')SY.now();
+ else if(b.id==='syStop'){SY.stop();syncSheet('off')}
+ else if(b.id==='syCopy')navigator.clipboard.writeText(SY.code()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Try again'});
+ else if(b.id==='syPaste')navigator.clipboard.readText().then(t=>syGo(t),()=>syncSheet('paste','code'));
  else if(b.id==='retry')retry();
  else if(b.id==='backup')PHONE.backup().then(t=>t&&pop('','Save a backup',t));
  else if(b.id==='restore')bringBack();
  else if(b.id==='nextDay'){trial.day=addDays(trial.day,1);sel=month=focus=null;hidePop();keep();render();scrollTo({top:0,behavior:'smooth'})}
  else if(b.id==='again'){trial={day:START,log:{},off:{}};sel=month=focus=null;hidePop();keep();render();scrollTo({top:0,behavior:'smooth'})}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeParty();closeReveal();closePrize();hidePop();if(draft)closeWeek()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeParty();closeReveal();closePrize();hidePop();if(syMode)syClose();if(draft)closeWeek()}});
 addEventListener('hashchange',()=>go(location.hash.slice(1),true));
 let minute='';
 function turn(){const n=here();if(n===real)return false;real=n;sel=month=focus=null;closeParty();closeReveal();closePrize();return true}
@@ -1103,6 +1282,8 @@ function start(s){
  if(s&&s.trial&&s.trial.log&&/^\d{4}-\d\d-\d\d$/.test(s.trial.day))trial=s.trial;
  tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):s&&TABS.includes(s.tab)?s.tab:'today';
  join();render();if(s&&s.draft&&s.draft.at){draft=s.draft;weekSheet()}keep();
+ if(SY&&window.PAIR&&!PHONE.guide&&SY.read(PAIR)){syncSheet('paste');$('#syIn').value=PAIR}
+ if(SY)wait(400).then(SY.now);
  }
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 }
