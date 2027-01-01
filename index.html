@@ -268,7 +268,7 @@ html.still,html.still body{overflow:hidden;overscroll-behavior:none}
  #stage,#stage.a,#stage.b,#stage.c,#stage.room{grid-column:2;grid-row:1;width:auto;height:auto;min-height:calc(var(--u)*232);margin:0;border:1px solid #2b0d10;border-radius:calc(var(--u)*26);background:#0b0304;overflow:hidden}
  #stage.off{display:none}
  #hd{top:calc(var(--u)*18);right:calc(var(--u)*20);left:auto;height:calc(var(--u)*26)}#hd .wm,#stage #lvl{display:none}#when{font-size:calc(var(--u)*14)}#when b{background:rgba(0,0,0,.45)}
- #stage{--h:min(calc(var(--sh)*.95),calc(var(--sw)*.42))}.isgold #stage{border-color:#5a430f;background:#0d0802}
+ #stage{--h:min(calc(var(--sh)*.95),calc(var(--sw)*.44))}.isgold #stage{border-color:#5a430f;background:#0d0802}
  #stage .beam{left:-8%;width:72%;height:100%}#stage .haze{left:0;width:100%;height:100%}
  #stage .disc{left:calc(calc(var(--sw)*3/100) + var(--h)*.03);top:auto;bottom:calc(var(--h)*-.16);width:calc(var(--h)*.98);height:calc(var(--h)*.98)}
  .a #him,.b #him,.c #him{left:calc(var(--sw)*3/100);top:auto;bottom:0;height:var(--h)}.a #him{width:calc(var(--h)*1.010)}.b #him{width:calc(var(--h)*1.211)}.c #him{width:calc(var(--h)*1.076)}
@@ -283,7 +283,7 @@ html.still,html.still body{overflow:hidden;overscroll-behavior:none}
  /* Today */
  /* his picture keeps its shape: as tall as the window leaves it, but never more than it needs to be filled by him */
  .v-today{--main:calc(100vw - var(--sb) - var(--as) - 2*var(--gap) - var(--pad));--rest:calc(var(--u)*392);grid-template-rows:auto 1fr}
- .v-today #stage{height:clamp(calc(var(--u)*232),calc(100vh - var(--rest)),calc(var(--main)*.46))}
+ .v-today #stage{height:clamp(calc(var(--u)*232),calc(100vh - var(--rest)),calc(var(--main)*.5))}
  .mid{grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column}.v-today .right{grid-column:3;grid-row:1/span 2}
  .sec{display:flex;align-items:center;justify-content:space-between;min-height:calc(var(--u)*30);margin:0 calc(var(--u)*4) calc(var(--u)*10)}.sec h2{font-size:calc(var(--u)*18);font-weight:800;letter-spacing:-.02em}.xpd{color:var(--gold);font-size:calc(var(--u)*13.500);font-weight:600}
  .tiles{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:calc(var(--u)*12)}
@@ -345,16 +345,16 @@ html.still,html.still body{overflow:hidden;overscroll-behavior:none}
 }
 @media(min-width:960px){
  /* where a window is tall, two weeks of logs and the chains fill the height. measure() in app.js sets roomy. */
- .two14,.chs,.soon .sr:nth-of-type(n+5){display:none}
+ .two14,.soon .sr:nth-of-type(n+5){display:none}
  .roomy .soon .sr:nth-of-type(n+5){display:flex}.roomy .tiles{flex:0 1 auto;grid-auto-rows:minmax(0,auto)}
  .roomy .two14{flex:1;display:flex;flex-direction:column;margin-top:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*18) calc(var(--u)*12);border:1px solid var(--line);background:var(--card)}
- .t14{flex:1;display:grid;grid-template-columns:calc(var(--u)*118) repeat(14,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(calc(var(--u)*20),1fr));gap:calc(var(--u)*5);align-items:center}.t14 span{color:var(--dim);font-size:calc(var(--u)*12);line-height:1.25;text-align:center}.t14 span b{display:block;color:#d4d4d6;font-size:calc(var(--u)*13);font-weight:600}.t14 span.g b{color:var(--gold)}.t14 span.td b{color:var(--hot);font-weight:800}.t14 em{display:flex;align-items:center;gap:calc(var(--u)*9);font-size:calc(var(--u)*14);font-style:normal;font-weight:600}.t14 em .ic{width:calc(var(--u)*19);height:calc(var(--u)*19)}
+ .two14 .ph{min-height:calc(var(--u)*30)}.t14{flex:1;display:grid;grid-template-columns:calc(var(--u)*118) repeat(14,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(calc(var(--u)*13),1fr));gap:calc(var(--u)*4);align-items:center}.t14 span{color:var(--dim);font-size:calc(var(--u)*12);line-height:1.25;text-align:center}.t14 span b{display:block;color:#d4d4d6;font-size:calc(var(--u)*13);font-weight:600}.t14 span.g b{color:var(--gold)}.t14 span.td b{color:var(--hot);font-weight:800}.t14 em{display:flex;align-items:center;gap:calc(var(--u)*9);font-size:calc(var(--u)*14);font-style:normal;font-weight:600}.t14 em .ic{width:calc(var(--u)*19);height:calc(var(--u)*19)}
  .t14 i{justify-self:center;width:100%;height:100%;max-height:calc(var(--u)*40);border-radius:calc(var(--u)*7);background:#1d1d1f}.t14 .full{background:var(--red)}.t14 .short{background:linear-gradient(90deg,var(--red) 50%,#4a1a1e 50%)}.t14 .m{background:none;box-shadow:inset 0 0 0 1px #a33a42}.t14 .z{background:#161617}.t14 .f{background:#141415}.t14 .g.full{background:#eda827}.t14 .g.short{background:linear-gradient(90deg,#eda827 50%,#4a3910 50%)}
- .roomy .chs{display:block;padding:calc(var(--u)*4) calc(var(--u)*18) calc(var(--u)*10);border:1px solid var(--line);background:var(--card)}.chs .rows{gap:0;padding:0;border:0;background:none}.chs .r{grid-template-columns:calc(var(--u)*19) calc(var(--u)*80) minmax(0,1fr) calc(var(--u)*46);min-height:calc(var(--u)*32);font-size:calc(var(--u)*13.500)}.chs .r .ic{width:calc(var(--u)*19);height:calc(var(--u)*19)}
+ .soonw{gap:calc(var(--u)*12) calc(var(--u)*40)}.soonw>i{margin-bottom:calc(var(--u)*-12)}.chs{width:100%;padding:calc(var(--u)*4) calc(var(--u)*18) calc(var(--u)*10);border:1px solid var(--line);background:var(--card)}.chs .rows{gap:0;padding:0;border:0;background:none}.chs .r{grid-template-columns:calc(var(--u)*19) calc(var(--u)*80) minmax(0,1fr) calc(var(--u)*46);min-height:calc(var(--u)*32);font-size:calc(var(--u)*13.500)}.chs .r .ic{width:calc(var(--u)*19);height:calc(var(--u)*19)}
 }
 /* a narrow window on a computer: the menu folds to icons */
 @media(min-width:960px) and (max-width:1179px){
- :root{--u:clamp(.96px,min(calc(100vw/1030),calc(100vh/720)),1.15px);--sb:calc(var(--u)*70);--as:calc(var(--u)*292)}.v-today{--rest:calc(var(--u)*554)}nav{padding-left:calc(var(--u)*10);padding-right:calc(var(--u)*10)}nav .brand{padding:0 0 calc(var(--u)*18);font-size:calc(var(--u)*18);text-align:center}nav .brand span{display:none}nav button,nav .more button{justify-content:center;padding:0;font-size:0}.more span{display:none}.more button i{position:absolute;right:calc(var(--u)*9);top:calc(var(--u)*9)}.mylv{padding:0;text-align:center}.mylv b{font-size:calc(var(--u)*11)}.mylv span{display:none}
+ :root{--u:clamp(.96px,min(calc(100vw/1030),calc(100vh/720)),1.15px);--sb:calc(var(--u)*70);--as:calc(var(--u)*292)}.v-today{--rest:calc(var(--u)*554)}nav{padding-left:calc(var(--u)*10);padding-right:calc(var(--u)*10)}nav .brand{padding:0 0 calc(var(--u)*18);font-size:calc(var(--u)*18);text-align:center}nav .brand span{display:none}nav button,nav .more button{justify-content:center;gap:0;padding:0;font-size:0}.more span{display:none}.more button i{position:absolute;right:calc(var(--u)*9);top:calc(var(--u)*9)}.mylv{padding:0;text-align:center}.mylv b{font-size:calc(var(--u)*11)}.mylv span{display:none}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.v-calendar{--as:calc(var(--u)*330)}.stw .figs{grid-template-columns:repeat(4,1fr)}.all .prio ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* a window that is taller than it is wide */
@@ -1316,11 +1316,11 @@ const swap=()=>{if(was===wide())return;was=!was;focus=null;render();if(draft)wee
 if(DESK&&DESK.addEventListener){DESK.addEventListener('change',swap);addEventListener('resize',swap)}
 /* how big the picture at the top is, so he and the headline share it well at any window size */
 function measure(){const s=$('#stage');if(!wide()||!s.clientHeight)return;s.style.setProperty('--sh',s.clientHeight+'px');s.style.setProperty('--sw',s.clientWidth+'px');
- if(tab!=='today')return;const u=parseFloat(getComputedStyle($('#six')).columnGap)/6||1,h=Math.min(s.clientHeight*.95,s.clientWidth*.42),b=s.classList.contains('b'),t=$('#headline').textContent;
+ if(tab!=='today')return;const u=parseFloat(getComputedStyle($('#six')).columnGap)/6||1,h=Math.min(s.clientHeight*.95,s.clientWidth*.44),b=s.classList.contains('b'),t=$('#headline').textContent;
  $('#headline').style.setProperty('--fs',fitText(t,(s.clientWidth*.97-h*(b?1.24:1.12))/u-36,74).toFixed(1));
  // the height that is left once every habit has its card
- const n=$('.tiles'),cols=n?getComputedStyle(n).gridTemplateColumns.split(' ').length:3,left=innerHeight/u-s.clientHeight/u-100-Math.ceil(6/cols)*148;
- document.body.classList.toggle('roomy',left>=(document.body.classList.contains('roomy')?222:232))}
+ const n=$('.tiles'),cols=n?getComputedStyle(n).gridTemplateColumns.split(' ').length:3,left=innerHeight/u-s.clientHeight/u-100-Math.ceil(6/cols)*140;
+ document.body.classList.toggle('roomy',left>=(document.body.classList.contains('roomy')?206:212))}
 if(window.ResizeObserver)new ResizeObserver(measure).observe($('#stage'));
 /* under the menu: your week, sync, and how far this level is */
 const mine=g=>`<div class="more">${db?`<button data-do="week" title="My week">${icon('clock')}<span>My week</span></button>`:''}${SY?`<button data-do="sync" title="Sync">${icon('link')}<span>Sync</span>${SY.state!=='off'?`<i class="${broken()?'bad':SY.state==='offline'?'off':'ok'}" title="${SYNCED[SY.state]}"></i>`:''}</button>`:''}</div>
@@ -1340,16 +1340,16 @@ function two14(g){
  const t=today(),s=addDays(t,-13)<START?START:addDays(t,-13),ds=Array.from({length:14},(_,i)=>addDays(s,i));
  return `<section class="pane two14" data-k="two14"><div class="ph"><b>${s===START?'Your first two weeks':'Your last two weeks'}</b></div><div class="t14" role="img" aria-label="Every habit over two weeks"><em></em>${ds.map(d=>`<span class="${d===t?'td':g.days[d]&&g.days[d].perfect?'g':''}">${'SMTWTFS'[dow(d)]}<b>${+d.slice(8)}</b></span>`).join('')}${HABITS.map(h=>`<em>${icon(h.id)}${h.name}</em>${ds.map(d=>{const v=val(theLog(),d,h.id);return `<i class="${v?v+(g.days[d]&&g.days[d].perfect?' g':''):d>t?'f':!asked(ask(d)[h.id])?'z':d<t?'m':'w'}"></i>`}).join('')}`).join('')}</div></section>`}
 function chains(g){const hs=HABITS.map(h=>[h,g.habits[h.id]]);return `<section class="pane chs" data-k="chs"><div class="ph"><b>Chains</b><span class="lab"><span style="--k:var(--red)">Now</span><span style="--k:#59595d">Best</span></span></div><div class="rows">${chainRows(hs,Math.max(7,...hs.map(x=>x[1].best)))}</div></section>`}
-/* the next commitments after today */
+/* the next commitments after today. The box round these two shows only what fits whole in the height that is left. */
 function soon(){
  const a=[];for(let n=1;n<8&&a.length<6;n++){const d=addDays(today(),n);onDay(d).forEach(c=>a.push([d,c]))}
- return a.length?`<div class="soonw" data-k="soon"><i></i><section class="pane soon"><div class="ph"><b>Coming up</b></div>${a.slice(0,practice()?3:6).map(([d,c])=>`<div class="sr" data-k="u-${d}-${esc(c.id)}"><i>${nice(d,{month:undefined,weekday:'short'})}</i><b>${esc(c.name)}</b><span>${span(c.from,c.to)}</span></div>`).join('')}</section></div>`:''}
+ return a.length?`<section class="pane soon" data-k="soon"><div class="ph"><b>Coming up</b></div>${a.slice(0,practice()?3:6).map(([d,c])=>`<div class="sr" data-k="u-${d}-${esc(c.id)}"><i>${nice(d,{month:undefined,weekday:'short'})}</i><b>${esc(c.name)}</b><span>${span(c.from,c.to)}</span></div>`).join('')}</section>`:''}
 function wToday(g){
  const d=today(),y=addDays(d,-1),f=pick(g),open=y>=START?dueOn(y).filter(h=>!val(theLog(),y,h.id)):[],t=g.days[d]||{due:6,done:0,xp:0},left=t.due-t.done,due=dueOn(d).length,n=notes();
  const cta=left>1&&canLog()?`<button class="lnk" id="allFull" data-for="${d}">${light(d)?left===due?"Log today's plan":"Log the rest of today's plan":`Log ${left===due?'all':'the other'} ${WORD[left].toLowerCase()} as Full`}</button>`:t.perfect?`<span class="xpd">${t.xp} XP earned today</span>`:'';
  const p=plan()||(db?`<section class="plan" data-k="plan"><div class="ph"><b>Commitments</b></div><div class="pr none" data-k="p-none">${icon('clock')}<div class="md"><p class="n">Nothing added yet</p><p class="ch">Add work or classes, and busy days get lighter.</p></div></div><button class="wide" id="editWeek">Add a commitment</button></section>`:'');
  return `<div class="mid" data-k="mid"><div class="sec"><h2>Today's habits</h2>${cta}</div><div class="tiles" data-k="tiles">${ids().map(i=>tile(g,i,i===f&&!g.habits[i].today)).join('')}</div>${two14(g)}</div>
- <aside class="right" data-k="right">${n}${open.length&&canLog()?`<button class="fixit" data-k="fix" data-fix="${y}">${open.length===1?`Did you do ${low(open[0].name)} yesterday?`:`${open.length} habits are open from yesterday.`} <u>Fix the log</u></button>`:''}${p}${busy(g)}${weekStrip(g)}${run(g)}${chains(g)}${soon()}${prac()}</aside>`}
+ <aside class="right" data-k="right">${n}${open.length&&canLog()?`<button class="fixit" data-k="fix" data-fix="${y}">${open.length===1?`Did you do ${low(open[0].name)} yesterday?`:`${open.length} habits are open from yesterday.`} <u>Fix the log</u></button>`:''}${p}${busy(g)}${weekStrip(g)}${run(g)}<div class="soonw" data-k="fits"><i></i>${soon()}${chains(g)}</div>${prac()}</aside>`}
 function wCharacter(g){
  return `<div class="skills" data-k="sk">${HABITS.map(h=>{const s=g.habits[h.id],l=levels(g)[h.id],n=nextOf(h.id,l),at=stageOf(h.id,l);
   return `<div class="skill" data-k="sk-${h.id}"><div class="th" data-th="${h.id}|${at}"></div><div class="tx"><h3>${icon(h.id)}${h.name}<span class="lv">Level ${s.level}</span></h3><p>${esc(UNLOCKS[h.id][at][1])}<span class="nx">${n?`Next one at level ${n[0]}`:'All unlocked'}</span></p><div class="bar" role="img" aria-label="${s.into} of ${s.need} XP to level ${s.level+1}"><i style="width:${(s.into/s.need*100).toFixed(1)}%"></i></div></div></div>`}).join('')}</div>
