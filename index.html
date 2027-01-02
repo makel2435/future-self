@@ -1278,7 +1278,7 @@ function notes(){
 function vCharacter(g){
  return `<div class="skills">${HABITS.map(h=>{const s=g.habits[h.id],l=levels(g)[h.id],n=nextOf(h.id,l),at=stageOf(h.id,l);
   return `<div class="skill" data-k="sk-${h.id}"><div class="th" data-th="${h.id}|${at}"></div><span class="lv">Level ${s.level}</span><div class="tx"><h3>${icon(h.id)}${h.name}</h3><p>${esc(UNLOCKS[h.id][at][1])}</p><div class="bar" role="img" aria-label="${s.into} of ${s.need} XP to level ${s.level+1}"><i style="width:${(s.into/s.need*100).toFixed(1)}%"></i></div><p class="nx">${n?`Next one at level ${n[0]}`:'All unlocked'}</p></div></div>`}).join('')}</div>
- ${shelf(g)}<p class="quote">Don't be so attached to who you are in the present that you don't give your future self a chance.<cite>Vinh Giang</cite></p>`}
+ ${shelf(g)}<p class="quote">&ldquo;Don't be so attached to who you are in the present that you don't give your future self a chance.&rdquo;<cite>Vinh Giang</cite></p>`}
 /* a ring that fills with the day */
 const arc=p=>`<svg data-k="arc" class="arc" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke-width="2.600" stroke-linecap="round" stroke-dasharray="${(113.1*Math.min(1,Math.max(.06,p))).toFixed(1)} 200" transform="rotate(-90 20 20)"/></svg>`;
 function cell(g,d,cls){
@@ -1385,7 +1385,7 @@ function wToday(g){
 function wCharacter(g){
  return `<div class="skills" data-k="sk">${HABITS.map(h=>{const s=g.habits[h.id],l=levels(g)[h.id],n=nextOf(h.id,l),at=stageOf(h.id,l);
   return `<div class="skill" data-k="sk-${h.id}"><div class="th" data-th="${h.id}|${at}"></div><div class="tx"><h3>${icon(h.id)}${h.name}<span class="lv">Level ${s.level}</span></h3><p>${esc(UNLOCKS[h.id][at][1])}<span class="nx">${n?`Next one at level ${n[0]}`:'All unlocked'}</span></p><div class="bar" role="img" aria-label="${s.into} of ${s.need} XP to level ${s.level+1}"><i style="width:${(s.into/s.need*100).toFixed(1)}%"></i></div></div></div>`}).join('')}</div>
- <div class="under" data-k="under">${shelf(g)}<p class="quote">Don't be so attached to who you are in the present that you don't give your future self a chance.<cite>Vinh Giang</cite></p></div>`}
+ <div class="under" data-k="under">${shelf(g)}<p class="quote">&ldquo;Don't be so attached to who you are in the present that you don't give your future self a chance.&rdquo;<cite>Vinh Giang</cite></p></div>`}
 /* what is on that day, with its name. Past days follow the week as it was then. */
 const onThat=d=>d>=today()?onDay(d).slice():weekOf(d).w.map(c=>Object.assign({},c,{name:(week.find(w=>w.id===c.id)||{}).name||'Commitment'}));
 /* a day in the big month: its commitments by name, and one mark for each habit */
